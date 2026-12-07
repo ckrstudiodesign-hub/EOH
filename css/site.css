@@ -1,4 +1,5 @@
 /* Shared styles for every EOH page: tokens, base, buttons, navbar with Services dropdown, footer. */
+@import url('https://fonts.googleapis.com/css2?family=BioRhyme:wght@400;500;600;700&display=swap');
 @font-face{
   font-family:"Selima";
   src:url("../fonts/Selima.otf") format("opentype"),
@@ -46,9 +47,12 @@ p{margin:0}
   background:rgba(255,255,255,.74);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.65),0 10px 30px rgba(30,30,20,.08);
   transition:box-shadow 300ms ease,background-color 300ms ease;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .nav.scrolled{background:rgba(255,255,255,.86);box-shadow:inset 0 0 0 1px rgba(26,14,8,.06),0 14px 40px rgba(30,30,20,.12)}
-.nav .brand{flex:none;display:flex;align-items:center}
-.nav .brand img{height:34px;width:auto}
-.nav-links{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0;font-size:.8125rem}
+.nav .brand{flex:none;position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#FFFDF4 0%,#F7E8B5 65%,#E8CE74 100%);border:1.5px solid #B89600;box-shadow:0 4px 16px rgba(184,150,0,.28),inset 0 0 8px rgba(255,255,255,.85);overflow:hidden;transition:transform .25s var(--ease),box-shadow .25s ease}
+.nav .brand::after{content:"";position:absolute;top:-50%;left:-120%;width:70%;height:200%;background:linear-gradient(110deg,transparent 0%,rgba(255,255,255,.85) 50%,transparent 100%);transform:rotate(25deg);animation:brandShine 3.6s ease-in-out infinite}
+@keyframes brandShine{0%,60%{left:-120%}100%{left:160%}}
+.nav .brand:hover{transform:scale(1.06);box-shadow:0 6px 22px rgba(184,150,0,.42),inset 0 0 10px rgba(255,255,255,.95)}
+.nav .brand img{height:26px;width:26px;object-fit:contain;position:relative;z-index:1}
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0;font-family:"BioRhyme",Georgia,serif;font-size:.8125rem}
 .nav-links>li>a,.nav-links .sub-toggle{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 10px;border-radius:999px;text-decoration:none;color:rgba(34,32,26,.8);background:none;border:0;font:inherit;cursor:pointer;transition:color 200ms ease,background-color 200ms ease}
 .nav-links>li>a:hover,.nav-links .sub-toggle:hover,.nav-links .has-sub.open .sub-toggle{color:#22201A;background:rgba(34,32,26,.06)}
 .nav-links a[aria-current=page],.nav-links .sub-toggle[data-current]{color:#22201A;font-weight:600}
@@ -253,7 +257,7 @@ p{margin:0}
 .ft-top{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(237,230,218,.2);background:transparent;color:#EDE6DA;font:inherit;font-size:.8125rem;cursor:pointer;transition:border-color .2s ease,color .2s ease}
 .ft-top svg{width:14px;height:14px;transition:transform .3s ease}
 .ft-top:hover{border-color:var(--g2);color:var(--g2)}.ft-top:hover svg{transform:translateY(-3px)}
-.ft-giant{font:400 clamp(3.2rem,11.2vw,10.5rem)/.85 "Selima",cursive;text-align:center;white-space:nowrap;padding-top:.08em;margin-bottom:-.2em;
+.ft-giant{font:400 clamp(3.2rem,11.2vw,10.5rem)/.95 "Selima",cursive;text-align:center;white-space:nowrap;padding-top:.08em;padding-bottom:.22em;margin-bottom:0;
   background:linear-gradient(180deg,rgba(201,162,39,.30) 0%,rgba(201,162,39,.04) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none;pointer-events:none}
 .site-ft :focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:6px}
 /* reveal (only when JS + motion allowed) */
@@ -274,6 +278,17 @@ p{margin:0}
 }
 .hero-slide-img {
   will-change: transform;
+}
+
+/* Clean page section box lines (#11, #46) */
+main > section {
+  border-bottom: 1px solid rgba(184,150,0,.16);
+}
+main {
+  border-left: 1px solid rgba(184,150,0,.12);
+  border-right: 1px solid rgba(184,150,0,.12);
+  max-width: 1440px;
+  margin-inline: auto;
 }
 
 /* Floating WhatsApp Widget */

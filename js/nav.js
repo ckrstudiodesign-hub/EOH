@@ -1,6 +1,12 @@
 /* Shared navbar: mobile menu, Services dropdown (hover, click, keyboard), scrolled state, copy-number buttons. */
 (function () {
   var nav = document.getElementById('nav'); if (!nav) return;
+  var brandImg = nav.querySelector('.brand img');
+  if (brandImg) {
+    brandImg.src = 'img/favicon.png';
+    brandImg.removeAttribute('width');
+    brandImg.removeAttribute('height');
+  }
   var menu = nav.querySelector('.menu'), sub = nav.querySelector('.has-sub'), tog = sub && sub.querySelector('.sub-toggle');
   var fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
   function closeAll() { nav.removeAttribute('data-open'); menu && menu.setAttribute('aria-expanded', 'false'); setSub(false); }
