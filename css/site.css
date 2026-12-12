@@ -43,23 +43,24 @@ p{margin:0}
 .center-head p{margin-top:18px;color:var(--mute);font-size:1.125rem}
 
 /* ---------- navbar ---------- */
-.nav{position:fixed;z-index:50;top:22px;left:50%;transform:translateX(-50%) translateZ(0);will-change:transform;width:min(980px,calc(100% - 40px));height:60px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 8px 0 20px;border-radius:999px;
-  background:rgba(255,255,255,.74);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.65),0 10px 30px rgba(30,30,20,.08);
+.nav{position:fixed;z-index:50;top:0;left:0;right:0;transform:translateZ(0);will-change:transform;width:100%;height:84px;display:flex;align-items:center;justify-content:flex-start;gap:24px;padding:0 max(20px,calc((100% - 1240px) / 2 + 24px));border-radius:0;box-sizing:border-box;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(26,14,8,.06);
   transition:box-shadow 300ms ease,background-color 300ms ease;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.nav.scrolled{background:rgba(255,255,255,.86);box-shadow:inset 0 0 0 1px rgba(26,14,8,.06),0 14px 40px rgba(30,30,20,.12)}
-.nav .brand{flex:none;position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#FFFDF4 0%,#F7E8B5 65%,#E8CE74 100%);border:1.5px solid #B89600;box-shadow:0 4px 16px rgba(184,150,0,.28),inset 0 0 8px rgba(255,255,255,.85);overflow:hidden;transition:transform .25s var(--ease),box-shadow .25s ease}
-.nav .brand::after{content:"";position:absolute;top:-50%;left:-120%;width:70%;height:200%;background:linear-gradient(110deg,transparent 0%,rgba(255,255,255,.85) 50%,transparent 100%);transform:rotate(25deg);animation:brandShine 3.6s ease-in-out infinite}
+.nav.scrolled{background:#fff;box-shadow:0 4px 20px rgba(30,30,20,.08)}
+.nav .brand{flex:none;position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#FFFDF4 0%,#F7E8B5 65%,#E8CE74 100%);border:1.5px solid #B89600;box-shadow:0 4px 16px rgba(184,150,0,.28),inset 0 0 8px rgba(255,255,255,.85);overflow:hidden;text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s ease}
+.nav .brand::after{content:"";position:absolute;top:-50%;left:-120%;width:70%;height:200%;background:linear-gradient(110deg,transparent 0%,rgba(255,255,255,.85) 50%,transparent 100%);transform:rotate(25deg);animation:brandShine 3.6s ease-in-out infinite;pointer-events:none}
 @keyframes brandShine{0%,60%{left:-120%}100%{left:160%}}
 .nav .brand:hover{transform:scale(1.06);box-shadow:0 6px 22px rgba(184,150,0,.42),inset 0 0 10px rgba(255,255,255,.95)}
-.nav .brand img{height:26px;width:26px;object-fit:contain;position:relative;z-index:1}
-.nav-links{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0;font-family:"BioRhyme",Georgia,serif;font-size:.8125rem}
-.nav-links>li>a,.nav-links .sub-toggle{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 10px;border-radius:999px;text-decoration:none;color:rgba(34,32,26,.8);background:none;border:0;font:inherit;cursor:pointer;transition:color 200ms ease,background-color 200ms ease}
-.nav-links>li>a:hover,.nav-links .sub-toggle:hover,.nav-links .has-sub.open .sub-toggle{color:#22201A;background:rgba(34,32,26,.06)}
-.nav-links a[aria-current=page],.nav-links .sub-toggle[data-current]{color:#22201A;font-weight:600}
-.sub-toggle svg{transition:transform 300ms var(--ease)}
+.nav .brand img{height:24px;width:auto;object-fit:contain;display:block;position:relative;z-index:1}
+.nav .brand-eoh{display:block;position:relative;z-index:1;font:600 9.5px/1 "BioRhyme",serif;letter-spacing:.08em;color:#8F7300}
+.nav-links{display:flex;align-items:center;gap:18px;list-style:none;margin:0 0 0 auto;padding:0;font-family:"BioRhyme",serif;font-size:.875rem}
+.nav-links>li>a,.nav-links .sub-toggle{display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 4px;border-radius:0;text-decoration:none;color:#000;background:none;border:0;font:inherit;cursor:pointer;transition:color 200ms ease}
+.nav-links>li>a:hover,.nav-links .sub-toggle:hover,.nav-links .has-sub.open .sub-toggle{color:#B89600;background:none}
+.nav-links a[aria-current=page],.nav-links .sub-toggle[data-current]{color:#B89600;font-weight:400}
+.sub-toggle svg{display:none}
 .has-sub.open .sub-toggle svg{transform:rotate(180deg)}
-.nav .btn{height:38px;padding:0 16px;font-size:.8125rem;border-radius:999px;flex:none;background:#b89600;color:#fff}
-@media (hover:hover) and (pointer:fine){.nav .btn:hover{background:#9c7f00}}
+.nav .btn{height:44px;padding:0 24px;font-family:"BioRhyme",serif;font-size:.875rem;font-weight:400;border-radius:999px;flex:none;background:#fff;color:#B89600;border:2px solid #B89600;box-shadow:none;transition:background-color 200ms ease,color 200ms ease}
+@media (hover:hover) and (pointer:fine){.nav .btn:hover{background:#B89600;color:#fff}}
 .has-sub{position:relative}
 .sub{position:absolute;top:calc(100% + 14px);left:50%;width:600px;margin-left:-300px;padding:10px;border-radius:24px;display:grid;grid-template-columns:1fr 1fr;gap:6px;
   background:rgba(255,255,255,.9);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 30px 70px rgba(30,20,10,.16);
@@ -280,15 +281,35 @@ p{margin:0}
   will-change: transform;
 }
 
-/* Clean page section box lines (#11, #46) */
-main > section {
-  border-bottom: 1px solid rgba(184,150,0,.16);
-}
+/* Full-bleed section backgrounds; keep inner content aligned inside 1240px on every page */
 main {
-  border-left: 1px solid rgba(184,150,0,.12);
-  border-right: 1px solid rgba(184,150,0,.12);
-  max-width: 1440px;
+  width: 100%;
+  overflow-x: clip;
+  box-sizing: border-box;
+}
+.site-ft .ft-wrap {
+  max-width: 1240px;
+  box-sizing: border-box;
+}
+/* Keep wide inner wrappers aligned inside the container */
+main .hw-in,
+main .va-in,
+main .sv-head,
+main .ac-in,
+main .ms-in,
+main .pg-in,
+main .bl-in,
+main .fq-in,
+main .ab-wrap,
+main .ab-banner-frame,
+main .pr-wrap,
+main .pr-banner-in,
+main .cx-grid,
+main .bx-layout {
+  max-width: 1240px;
+  width: 100%;
   margin-inline: auto;
+  box-sizing: border-box;
 }
 
 /* Floating WhatsApp Widget */

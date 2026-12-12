@@ -32,81 +32,81 @@
   var ebookUrl = new URL(CONFIG.ebookPath, location.href).href;
 
   var css = '' +
-'.eb{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;visibility:hidden;pointer-events:none}' +
-'.eb.open{visibility:visible;pointer-events:auto}' +
-'.eb-veil{position:absolute;inset:0;background:rgba(26,14,8,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity 300ms ease;will-change:opacity}' +
-'.eb.open .eb-veil{opacity:1}' +
-'.eb-card{position:relative;width:min(740px,100%);max-height:calc(100svh - 32px);overflow:auto;background:#FCF7EC;color:#1A1410;border-radius:16px;padding:clamp(26px,4vw,38px) clamp(24px,4vw,40px);' +
-  'box-shadow:0 32px 90px rgba(26,14,8,.32);font-family:"Zilla Slab",Georgia,serif;opacity:0;transform:translateY(16px) scale(.97) translateZ(0);will-change:transform,opacity;transition:opacity 260ms cubic-bezier(.23,1,.32,1),transform 420ms cubic-bezier(.23,1,.32,1)}' +
-'.eb.open .eb-card{opacity:1;transform:none}' +
-'.eb-x{position:absolute;top:0;right:0;width:44px;height:44px;border-radius:0 16px 0 0;border:0;background:#B89600;color:#fff;display:grid;place-items:center;cursor:pointer;transition:background-color 200ms ease,transform 160ms ease}' +
-'.eb-x:hover{background:#9C7F00}.eb-x:active{transform:scale(.95)}' +
-'.eb h2{margin:0 36px 0 0;font-family:"Zilla Slab",Georgia,serif;font-size:clamp(1.45rem,3vw,1.8rem);font-weight:600;letter-spacing:-0.01em;line-height:1.2;color:#B89600}' +
-'.eb-intro{margin-top:16px;font-size:.9688rem;line-height:1.62;color:#1A1410}' +
-'.eb-lead{margin:0 0 8px}' +
-'.eb-lead em{font-style:italic;font-weight:700;color:#B89600}' +
-'.eb-bold{margin:10px 0 0;font-weight:700;color:#1A1410}' +
-'.eb-box{margin-top:18px;padding:22px 24px;border-radius:14px;border:1px solid #DFD5B5;background:rgba(255,255,255,.35)}' +
-'.eb-box h3{margin:0 0 8px;font-family:"Zilla Slab",Georgia,serif;font-size:clamp(1.2rem,2.3vw,1.4rem);font-weight:600;color:#B89600;letter-spacing:-0.01em}' +
-'.eb-box-p{margin:0 0 6px;font-size:.9688rem;line-height:1.58;color:#1A1410}' +
-'.eb-form{margin-top:20px;display:grid;gap:14px}' +
-'.eb-field{position:relative;margin-top:4px}' +
-'.eb-field label{position:absolute;top:-10px;left:14px;padding:0 6px;background:#FCF7EC;font-size:.875rem;font-weight:500;color:#1A1410;line-height:1.2;z-index:1}' +
-'.eb-in{width:100%;box-sizing:border-box;height:48px;padding:0 16px;border-radius:8px;border:1px solid #D8CCA8;background:#FFFDF9;font:inherit;font-size:1rem;color:#1A1410;transition:border-color 200ms ease,box-shadow 200ms ease}' +
-'.eb-in:focus{outline:none;border-color:#B89600;box-shadow:0 0 0 3px rgba(184,150,0,.15)}' +
-'.eb-in[aria-invalid=true]{border-color:#C2410C}' +
-'.eb-btn{justify-self:start;height:44px;padding:0 30px;border-radius:999px;border:2px solid #B89600;background:#FFFDF9;color:#B89600;font:inherit;font-weight:600;font-size:.9688rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background-color 200ms ease,color 200ms ease,transform 160ms ease}' +
-'.eb-btn:hover{background:#B89600;color:#fff}.eb-btn:active{transform:scale(.97)}.eb-btn[disabled]{opacity:.7;cursor:progress}' +
-'.eb-msg{min-height:1.1em;font-size:.875rem;color:#C2410C;margin-top:-6px}' +
-'.eb-msg:empty{display:none}' +
-'.eb-foot{margin-top:16px;font-size:.9688rem;line-height:1.58;color:#1A1410}' +
-'.eb-foot p{margin:0}' +
-'.eb-sign{margin-top:12px;font-family:"Zilla Slab",Georgia,serif;font-size:.9688rem;font-weight:600;color:#B89600}' +
-'.eb-done{display:none;text-align:left;margin-top:16px}' +
-'.eb.sent .eb-intro,.eb.sent .eb-box,.eb.sent .eb-foot{display:none}.eb.sent .eb-done{display:block}' +
-'.eb-done p{margin:0 0 18px;color:#1A1410;font-size:1rem;line-height:1.6}' +
-'.eb-done a.eb-btn{text-decoration:none;width:auto}' +
-'@media (prefers-reduced-motion:reduce){.eb-card,.eb-veil{transition:none}}';
+    '.eb{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;visibility:hidden;pointer-events:none}' +
+    '.eb.open{visibility:visible;pointer-events:auto}' +
+    '.eb-veil{position:absolute;inset:0;background:rgba(26,14,8,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity 300ms ease;will-change:opacity}' +
+    '.eb.open .eb-veil{opacity:1}' +
+    '.eb-card{position:relative;width:min(840px,100%);max-height:calc(100svh - 32px);box-sizing:border-box;overflow:auto;background:#FCF7EC;color:#1A1410;border:2px solid #B89600;border-radius:10px;padding:30px 36px;' +
+    'box-shadow:0 28px 80px rgba(26,14,8,.32);font-family:"BioRhyme",serif;opacity:0;transform:translateY(16px) scale(.97) translateZ(0);will-change:transform,opacity;transition:opacity 260ms cubic-bezier(.23,1,.32,1),transform 420ms cubic-bezier(.23,1,.32,1)}' +
+    '.eb.open .eb-card{opacity:1;transform:none}' +
+    '.eb-x{position:absolute;top:0;right:0;width:40px;height:40px;border-radius:0 8px 0 0;border:0;background:#B89600;color:#fff;display:grid;place-items:center;cursor:pointer;transition:background-color 200ms ease,transform 160ms ease}' +
+    '.eb-x:hover{background:#9C7F00}.eb-x:active{transform:scale(.95)}' +
+    '.eb h2{margin:0 36px 0 0;font-family:"BioRhyme",serif;font-size:clamp(1.3rem,2.4vw,1.55rem);font-weight:500;letter-spacing:-0.01em;line-height:1.25;color:#B79400}' +
+    '.eb-intro{margin-top:16px;font-size:.88rem;line-height:1.6;color:#1A1410}' +
+    '.eb-lead{margin:0 0 8px}' +
+    '.eb-lead em{font-style:italic;font-weight:700;color:#B79400}' +
+    '.eb-bold{margin:10px 0 0;font-weight:700;color:#1A1410}' +
+    '.eb-box{margin-top:18px;padding:20px 22px;border-radius:8px;border:1px solid #E5DCC2;background:rgba(255,255,255,.35)}' +
+    '.eb-box h3{margin:0 0 8px;font-family:"BioRhyme",serif;font-size:clamp(1.1rem,1.9vw,1.25rem);font-weight:500;color:#B79400;letter-spacing:-0.01em}' +
+    '.eb-box-p{margin:0 0 5px;font-size:.86rem;line-height:1.55;color:#1A1410}' +
+    '.eb-form{margin-top:18px;display:grid;gap:14px}' +
+    '.eb-field{position:relative;margin-top:4px}' +
+    '.eb-field label{position:absolute;top:-9px;left:12px;padding:0 5px;background:#FCF7EC;font-size:.8rem;font-weight:500;color:#1A1410;line-height:1.2;z-index:1}' +
+    '.eb-in{width:100%;box-sizing:border-box;height:44px;padding:0 14px;border-radius:6px;border:1px solid #D8CCA8;background:#FFFDF9;font:inherit;font-size:.9rem;color:#1A1410;transition:border-color 200ms ease,box-shadow 200ms ease}' +
+    '.eb-in:focus{outline:none;border-color:#B89600;box-shadow:0 0 0 3px rgba(184,150,0,.15)}' +
+    '.eb-in[aria-invalid=true]{border-color:#C2410C}' +
+    '.eb-btn{justify-self:start;height:40px;padding:0 26px;border-radius:999px;border:1.5px solid #B89600;background:#FFFDF9;color:#B89600;font:inherit;font-weight:500;font-size:.86rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background-color 200ms ease,color 200ms ease,transform 160ms ease}' +
+    '.eb-btn:hover{background:#B89600;color:#fff}.eb-btn:active{transform:scale(.97)}.eb-btn[disabled]{opacity:.7;cursor:progress}' +
+    '.eb-msg{min-height:1.1em;font-size:.8rem;color:#C2410C;margin-top:-4px}' +
+    '.eb-msg:empty{display:none}' +
+    '.eb-foot{margin-top:16px;font-size:.86rem;line-height:1.55;color:#1A1410}' +
+    '.eb-foot p{margin:0}' +
+    '.eb-sign{margin-top:10px;font-family:"BioRhyme",serif;font-size:.88rem;font-weight:500;color:#B79400}' +
+    '.eb-done{display:none;text-align:left;margin-top:16px}' +
+    '.eb.sent .eb-intro,.eb.sent .eb-box,.eb.sent .eb-foot{display:none}.eb.sent .eb-done{display:block}' +
+    '.eb-done p{margin:0 0 18px;color:#1A1410;font-size:1rem;line-height:1.6}' +
+    '.eb-done a.eb-btn{text-decoration:none;width:auto}' +
+    '@media (prefers-reduced-motion:reduce){.eb-card,.eb-veil{transition:none}}';
 
   var html = '' +
-'<div class="eb-veil" data-eb-close></div>' +
-'<div class="eb-card" role="dialog" aria-modal="true" aria-labelledby="eb-title">' +
-  '<button class="eb-x" type="button" data-eb-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>' +
-  '<h2 id="eb-title">Your Journey with EOH Starts Here!</h2>' +
-  '<div class="eb-intro">' +
+    '<div class="eb-veil" data-eb-close></div>' +
+    '<div class="eb-card" role="dialog" aria-modal="true" aria-labelledby="eb-title">' +
+    '<button class="eb-x" type="button" data-eb-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>' +
+    '<h2 id="eb-title">Your Journey with EOH Starts Here!</h2>' +
+    '<div class="eb-intro">' +
     '<p class="eb-lead">Hi,</p>' +
     '<p class="eb-lead">Welcome to Emerge on Horizon! We’re delighted to see you! As a token of our appreciation, we want to gift you a FREE eBook, <em>“' + CONFIG.ebookTitle + '”</em>, specifically designed to help you.</p>' +
     '<p class="eb-bold">Action Plan for the First 30 Days to unlock your potential and get started.</p>' +
-  '</div>' +
-  '<div class="eb-box">' +
+    '</div>' +
+    '<div class="eb-box">' +
     '<h3>Claim Your Free eBook Now!</h3>' +
     '<p class="eb-box-p">Enter your email address below and get instant access to your eBook!</p>' +
     '<p class="eb-box-p">Join us in learning the keys to success in the world of entrepreneurship.</p>' +
     '<form class="eb-form" novalidate>' +
-      '<div class="eb-field">' +
-        '<label for="eb-email">Email</label>' +
-        '<input class="eb-in" id="eb-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="" required>' +
-      '</div>' +
-      '<div class="eb-msg" role="alert" aria-live="polite"></div>' +
-      '<button class="eb-btn" type="submit">Submit Now</button>' +
+    '<div class="eb-field">' +
+    '<label for="eb-email">Email</label>' +
+    '<input class="eb-in" id="eb-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="" required>' +
+    '</div>' +
+    '<div class="eb-msg" role="alert" aria-live="polite"></div>' +
+    '<button class="eb-btn" type="submit">Submit Now</button>' +
     '</form>' +
-  '</div>' +
-  '<div class="eb-foot">' +
+    '</div>' +
+    '<div class="eb-foot">' +
     '<p>By signing up, you’ll also receive insider tips, upcoming events, and more surprises designed just for you!</p>' +
     '<div class="eb-sign">Happy Emerging!</div>' +
-  '</div>' +
+    '</div>' +
+    '<div class="eb-done" aria-live="polite">' +
+    '<p class="eb-done-text"></p>' +
+    '<a class="eb-btn" href="' + ebookUrl + '" target="_blank" rel="noopener" download>Download the eBook now</a>' +
+    '<div class="eb-sign">Happy Emerging!</div>' +
+    '</div>' +
+    '</div>';
   '<div class="eb-done" aria-live="polite">' +
     '<p class="eb-done-text"></p>' +
     '<a class="eb-btn" href="' + ebookUrl + '" target="_blank" rel="noopener" download>Download the eBook now</a>' +
     '<div class="eb-sign">Happy Emerging!</div>' +
-  '</div>' +
-'</div>';
-  '<div class="eb-done" aria-live="polite">' +
-    '<p class="eb-done-text"></p>' +
-    '<a class="eb-btn" href="' + ebookUrl + '" target="_blank" rel="noopener" download>Download the eBook now</a>' +
-    '<div class="eb-sign">Happy Emerging!</div>' +
-  '</div>' +
-'</div>';
+    '</div>' +
+    '</div>';
 
   var style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);
   var root = document.createElement('div');
@@ -114,8 +114,8 @@
   document.body.appendChild(root);
 
   var form = root.querySelector('.eb-form'), input = root.querySelector('#eb-email'),
-      btn = root.querySelector('.eb-form .eb-btn'), msg = root.querySelector('.eb-msg'),
-      doneText = root.querySelector('.eb-done-text'), lastFocus = null, isOpen = false;
+    btn = root.querySelector('.eb-form .eb-btn'), msg = root.querySelector('.eb-msg'),
+    doneText = root.querySelector('.eb-done-text'), lastFocus = null, isOpen = false;
 
   function open() {
     if (isOpen) return; isOpen = true;
@@ -188,7 +188,7 @@
       try {
         var beacon = new Image();
         beacon.src = CONFIG.sheetScriptUrl + '?' + params.toString();
-      } catch (err) {}
+      } catch (err) { }
     });
   }
 

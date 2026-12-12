@@ -58,7 +58,7 @@
       if (b.querySelector('iframe')) return;
       var f = document.createElement('iframe'); f.title = b.getAttribute('aria-label');
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
-      f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0&modestbranding=1';
+      f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0&modestbranding=1&cc_load_policy=0&iv_load_policy=3';
       b.appendChild(f);
     });
   });
