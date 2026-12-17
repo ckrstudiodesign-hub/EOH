@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=3">
+  <link rel="stylesheet" href="css/site.css?v=5">
   <link rel="stylesheet" href="css/page.css">
   <script>document.documentElement.classList.add('js')</script>
   <link
@@ -24,12 +24,19 @@
       position: relative;
       overflow: hidden;
       background: #FAF7F0;
-      /* Push below fixed navbar: top:22px + height:56px + 24px breathing room = 102px */
-      padding-top: clamp(92px, 11vh, 116px);
+      margin-top: 84px;
+      padding-top: clamp(28px, 4vh, 48px);
       padding-bottom: clamp(20px, 4vh, 40px);
-      min-height: clamp(320px, 46vw, 620px);
+      min-height: clamp(320px, 46vw, 560px);
       display: flex;
       align-items: center;
+    }
+    @media (max-width: 980px) {
+      .about-banner { margin-top: 68px; }
+    }
+    @media (max-width: 860px) {
+      .about-banner-inner { flex-direction: column; align-items: center; text-align: center; }
+      .about-banner-photo { width: min(76vw, 320px); }
     }
 
     .about-banner::before {
@@ -124,8 +131,6 @@
       object-position: bottom center;
       display: block;
       filter: drop-shadow(0 14px 28px rgba(90, 50, 15, .10));
-      animation: bannerPhotoIn 1s cubic-bezier(.22, 1, .36, 1) both, bannerPhotoFloat 6s ease-in-out infinite 1s;
-      will-change: transform;
     }
 
     @keyframes bannerPhotoIn {
@@ -1486,9 +1491,9 @@ main.ab{overflow:clip}
 .ab-chips li{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px 0 10px;border-radius:999px;background:#fff;color:#4F4320;font-size:.875rem;font-weight:500;box-shadow:inset 0 0 0 1px rgba(184,150,0,.28)}
 .ab-chips svg{width:16px;height:16px;padding:2px;border-radius:50%;background:var(--gold);color:#fff}
 .ab-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
-.ab-stats div{padding:14px 12px;border-radius:14px;background:var(--esp);color:#EDE6DA;text-align:center}
-.ab-stats b{display:block;font:500 clamp(1.4rem,2.2vw,1.9rem)/1 var(--serif);color:var(--gl);font-variant-numeric:tabular-nums}
-.ab-stats span{display:block;margin-top:8px;font-size:.8125rem;color:rgba(237,230,218,.72)}
+.ab-stats div{padding:14px 12px;border-radius:14px;background:#B89600;color:#fff;text-align:center;box-shadow:0 8px 22px rgba(184,150,0,.22)}
+.ab-stats b{display:block;font:500 clamp(1.4rem,2.2vw,1.9rem)/1 var(--serif);color:#fff;font-variant-numeric:tabular-nums}
+.ab-stats span{display:block;margin-top:8px;font-size:.8125rem;color:rgba(255,255,255,.92)}
 
 /* who we serve */
 .ab-serve{padding:clamp(56px,7vw,84px) 0}
@@ -1560,8 +1565,8 @@ main.ab{overflow:clip}
 
 <body data-page="about">
   <header class="nav" id="nav">
-    <a class="brand" href="index.html" aria-label="Emerge on Horizon home"><img src="img/logo.webp"
-        alt="Emerge on Horizon" width="562" height="84"></a>
+    <a class="brand" href="index.html" aria-label="Emerge on Horizon home"><img src="img/logo.webp?v=2"
+        alt="Emerge on Horizon" width="173" height="222"></a>
     <ul class="nav-links" id="menu-list">
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html" aria-current="page">About us</a></li>
@@ -1587,9 +1592,26 @@ main.ab{overflow:clip}
 
   <main id="top" class="ab">
 
-    <!-- Banner (same image as emergeonhorizon.com/about-us) -->
-    <section class="ab-banner" aria-label="Every soul carries a genius within. EOH exists to emerge it.">
-      <div class="ab-banner-frame"><img src="img/about/about-banner.webp" alt="Alisha Kadri holding the Emerge on Horizon logo, with the words: Every soul carries a genius within, EOH exist to emerge it" width="1600" height="253" fetchpriority="high"><img class="ab-banner-logo" src="img/logo.webp" alt="Emerge on Horizon" width="562" height="84"></div>
+    <!-- Banner Hero -->
+    <section class="about-banner" aria-label="Every Soul Carries a Genius Within. EOH Exists to Emerge It.">
+      <div class="about-banner-inner">
+        <div class="about-banner-photo">
+          <span class="about-photo-halo" aria-hidden="true"></span>
+          <img src="img/about-alisha.png" alt="Alisha Kadri holding the Emerge on Horizon logo" fetchpriority="high">
+          <span class="about-photo-glow" aria-hidden="true"></span>
+        </div>
+        <div class="about-banner-text">
+          <h1 style="margin:0">
+            <span class="abt-line"><span>Every Soul</span></span>
+            <span class="abt-line"><span>Carries a Genius Within</span></span>
+            <span class="abt-line"><span>EOH Exists to Emerge It</span></span>
+          </h1>
+          <p class="about-banner-sub" style="color:#5E5249;font-size:clamp(.98rem,1.2vw,1.1rem);line-height:1.65;max-width:38em">A UAE-based peak performance and empowerment organisation, built by a physician, grounded in clinical science, and driven by the belief that every person was created to excel.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px">
+            <a class="btn" href="contact.html#contact-form" style="height:46px;padding:0 24px;border-radius:999px;background:#B89600;color:#fff;box-shadow:0 10px 26px rgba(184,150,0,.28)">Book a consultation <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Hook -->
@@ -1744,8 +1766,8 @@ main.ab{overflow:clip}
   <footer class="site-ft" id="site-footer">
     <div class="ft-wrap ft-main">
       <div class="ft-brand ft-r">
-        <a href="index.html" class="ft-logo" aria-label="Emerge on Horizon home"><img src="img/logo.webp"
-            alt="Emerge on Horizon" width="562" height="84" loading="lazy"></a>
+        <a href="index.html" class="ft-logo" aria-label="Emerge on Horizon home"><img src="img/logo.webp?v=2"
+            alt="Emerge on Horizon" width="173" height="222" loading="lazy"></a>
         <p>Emerge on Horizon is a hub of transformational training programs, led by Dr. Shaheena Kadri, ICF Certified
           Life Coach.</p>
         <ul class="ft-social" aria-label="EOH on social media">
